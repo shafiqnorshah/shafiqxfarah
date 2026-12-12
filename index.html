@@ -403,7 +403,7 @@
   <div id="overlay-backdrop" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-50 hidden"></div>
 
   <!-- Bottom Drawer: Hubungi -->
-  <div id="drawer-contact" class="drawer-panel fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#FAF7F2] rounded-t-3xl border-t-2 border-[#D4AF37] p-6 z-[60] hidden shadow-2xl">
+  <div id="drawer-contact" class="drawer-panel fixed bottom-0 inset-x-0 mx-auto w-full max-w-md bg-[#FAF7F2] rounded-t-3xl border-t-2 border-[#D4AF37] p-6 z-[60] hidden shadow-2xl">
     <div class="w-12 h-1 bg-[#E8D9B5] rounded-full mx-auto mb-4"></div>
     <div class="flex items-center justify-between mb-4">
       <h3 class="font-serif-luxury text-2xl font-bold text-[#3F503E]">Hubungi Tuan Rumah</h3>
@@ -446,7 +446,7 @@
   </div>
 
   <!-- Bottom Drawer: Lokasi -->
-  <div id="drawer-location" class="drawer-panel fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#FAF7F2] rounded-t-3xl border-t-2 border-[#D4AF37] p-6 z-[60] hidden shadow-2xl">
+  <div id="drawer-location" class="drawer-panel fixed bottom-0 inset-x-0 mx-auto w-full max-w-md bg-[#FAF7F2] rounded-t-3xl border-t-2 border-[#D4AF37] p-6 z-[60] hidden shadow-2xl">
     <div class="w-12 h-1 bg-[#E8D9B5] rounded-full mx-auto mb-4"></div>
     <div class="flex items-center justify-between mb-3">
       <h3 class="font-serif-luxury text-2xl font-bold text-[#3F503E]">Lokasi Majlis</h3>
@@ -663,21 +663,33 @@
     const drawerLocation = document.getElementById('drawer-location');
     const rsvpModal = document.getElementById('rsvp-modal');
 
+    const drawerTimers = new Map();
+
+    function hideDrawer(d) {
+      d.classList.remove('open');
+      clearTimeout(drawerTimers.get(d));
+      drawerTimers.set(d, setTimeout(() => d.classList.add('hidden'), 280));
+    }
+
     function closeAllOverlays() {
       backdrop.classList.add('hidden');
-      [drawerContact, drawerLocation].forEach(d => {
-        d.classList.remove('open');
-        setTimeout(() => d.classList.add('hidden'), 280);
-      });
+      [drawerContact, drawerLocation].forEach(hideDrawer);
       rsvpModal.classList.add('hidden');
       rsvpModal.classList.remove('flex');
     }
 
     function openDrawer(drawer) {
-      closeAllOverlays();
+      rsvpModal.classList.add('hidden');
+      rsvpModal.classList.remove('flex');
+      [drawerContact, drawerLocation].forEach(d => {
+        if (d !== drawer) hideDrawer(d);
+      });
+      clearTimeout(drawerTimers.get(drawer));
       backdrop.classList.remove('hidden');
       drawer.classList.remove('hidden');
-      requestAnimationFrame(() => drawer.classList.add('open'));
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => drawer.classList.add('open'));
+      });
     }
 
     function openRsvpModal() {
