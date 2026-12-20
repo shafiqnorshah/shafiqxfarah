@@ -483,7 +483,7 @@
 
     <div class="grid grid-cols-2 gap-2.5">
       <a
-        id="link-gmaps" href="https://www.google.com/maps/search/?api=1&query=RPT+Chuchoh+Puteri+B+18000+Kuala+Krai+Kelantan"
+        id="link-gmaps" href="https://www.google.com/maps/search/?api=1&query=5.377896,102.323075"
         target="_blank"
         rel="noopener noreferrer"
         class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#9E8762] text-white text-xs font-medium"
@@ -492,7 +492,7 @@
         Google Maps
       </a>
       <a
-        id="link-waze" href="https://waze.com/ul?q=RPT%20Chuchoh%20Puteri%20B%2018000%20Kuala%20Krai%20Kelantan"
+        id="link-waze" href="https://waze.com/ul?ll=5.377896,102.323075&navigate=yes"
         target="_blank"
         rel="noopener noreferrer"
         class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#9E8762] text-[#5E4E38] text-xs font-medium"
@@ -884,10 +884,7 @@
         const loc = settings.majlis_lokasi;
         const drawerLoc = document.getElementById('txt-drawer-lokasi');
         if (drawerLoc) drawerLoc.textContent = loc;
-        const gmaps = document.getElementById('link-gmaps');
-        if (gmaps) gmaps.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc);
-        const waze = document.getElementById('link-waze');
-        if (waze) waze.href = 'https://waze.com/ul?q=' + encodeURIComponent(loc);
+        // Butang Google Maps & Waze kekal guna pin tepat lokasi majlis (tidak ditukar ikut alamat)
       }
 
       if (settings.hubungi_1_telefon) {
