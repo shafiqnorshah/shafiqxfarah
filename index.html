@@ -508,7 +508,7 @@
       class="mt-3 w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white border border-[#E8D9B5] text-xs font-medium text-[#5C5855]"
     >
       <i data-lucide="copy" class="w-3.5 h-3.5 text-[#8A6D3B]"></i>
-      Salin Pautan Google Maps
+      Salin Alamat Penuh
     </button>
   </div>
 
@@ -774,7 +774,7 @@
     document.getElementById('copy-address-btn').addEventListener('click', () => {
       const address = 'https://maps.app.goo.gl/oAXCPYnAtkhXRd4L9';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(address).then(() => showToast('Pautan Google Maps berjaya disalin!')).catch(() => fallbackCopy(address));
+        navigator.clipboard.writeText(address).then(() => showToast('Alamat Google Maps berjaya disalin!')).catch(() => fallbackCopy(address));
       } else {
         fallbackCopy(address);
       }
@@ -789,7 +789,7 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Pautan Google Maps berjaya disalin!');
+        showToast('Alamat Google Maps berjaya disalin!');
       } catch (e) {
         showToast('Sila salin pautan secara manual.');
       }
