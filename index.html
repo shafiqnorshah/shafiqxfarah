@@ -508,7 +508,7 @@
       class="mt-3 w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white border border-[#E8D9B5] text-xs font-medium text-[#5C5855]"
     >
       <i data-lucide="copy" class="w-3.5 h-3.5 text-[#8A6D3B]"></i>
-      Salin Alamat Penuh
+      Salin Pautan Google Maps
     </button>
   </div>
 
@@ -772,9 +772,9 @@
 
     // Copy Address
     document.getElementById('copy-address-btn').addEventListener('click', () => {
-      const address = (document.getElementById('txt-majlis-lokasi')?.textContent || 'RPT Chuchoh Puteri B, 18000 Kuala Krai, Kelantan').trim();
+      const address = 'https://maps.app.goo.gl/oAXCPYnAtkhXRd4L9';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(address).then(() => showToast('Alamat berjaya disalin!')).catch(() => fallbackCopy(address));
+        navigator.clipboard.writeText(address).then(() => showToast('Pautan Google Maps berjaya disalin!')).catch(() => fallbackCopy(address));
       } else {
         fallbackCopy(address);
       }
@@ -789,9 +789,9 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Alamat berjaya disalin!');
+        showToast('Pautan Google Maps berjaya disalin!');
       } catch (e) {
-        showToast('Sila salin alamat secara manual.');
+        showToast('Sila salin pautan secara manual.');
       }
       document.body.removeChild(ta);
     }
